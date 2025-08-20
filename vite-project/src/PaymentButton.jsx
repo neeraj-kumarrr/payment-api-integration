@@ -7,7 +7,7 @@ export default function PaymentButton() {
   const [lastOrder, setLastOrder] = useState(null);
 
   // Use Vite env and fallback to your backend port (adjust if needed)
-  const BACKEND_URL = import.meta.env.VITE_API_URL || "http://localhost:3000";
+  const BACKEND_URL = import.meta.env.VITE_API_URL || "http://localhost:8000";
 
   const createOrder = async () => {
     const payload = {
@@ -24,7 +24,10 @@ export default function PaymentButton() {
     const res = await axios.post(`${BACKEND_URL}/api/create-order`, payload, {
       headers: { "Content-Type": "application/json" },
     });
-    return res.data; // { orderId, paymentSessionId, cfOrder }
+    return res.data;
+    console.log("response data" , res.data);
+    
+     // { orderId, paymentSessionId, cfOrder }
   };
 
   const pay = async () => {
